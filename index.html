@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./style.css">
+  
+  <title>Frontend Mentor | E-commerce product page</title>
+
+</head>
+<body>
+
+  <header>
+    <nav>
+      <input type="checkbox" id="sidebar-active">
+      <!--open the menu-->
+      <label for="sidebar-active" class="open-sidebar-button">
+        <img src="./images/icon-menu.svg" class="open-icon">
+      </label>
+      
+      <img src="./images/logo.svg" class="logo-image">
+      <!--overly close-->
+      <label id="overlay" for="sidebar-active"></label>
+      <div class="menu">
+        <!--close the menu-->
+        <label for="sidebar-active" class="close-sidebar-button">
+          <img src="./images/icon-close.svg" class="close-icon">
+        </label>
+        
+        <ul>
+          <li>Collections</li>
+          <li>Men</li>
+          <li>Women</li>
+          <li>About</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+    </nav>
+    <div class="user">
+      <div class="cart">
+        <img src="./images/icon-cart.svg" class="icon-cart" id="cart-btn">
+        <div class="cart-quantity">3</div>
+        <div class="container">
+          <h3>Cart</h3>
+          <!-----when the cart empty-->
+          <div class="empty-cart">
+            <p>Your cart is empty</p>
+          </div>
+
+          <!-----when the cart filled-->
+          <div class="filled-cart">
+            <div class="info">
+              <img src="./images/image-product-1-thumbnail.jpg">
+              <div class="item-details">
+                <p>Fall Limited Edition Sneakers</p>
+                <div class="price">
+                  <div class="unit-price">$125.00</div>
+                  <div class="item-quantity">x 3</div>
+                  <div class="total-price">$375.00</div>
+                </div>
+              </div>
+              <img src="./images/icon-delete.svg" class="delete-icon" id="delete-btn">
+            </div>
+            <button class="checkout">Checkout</button>   
+          </div>
+
+        </div>
+      </div>
+      
+      <img src="./images/image-avatar.png" class="user-image">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="image-grid">
+      <img class="full-image" id="productImage" src="./images/image-product-1.jpg">
+      <div class="thumbnail">
+        <img data-img="1" src="./images/image-product-1-thumbnail.jpg" class="slect">
+        <img data-img="2" src="./images/image-product-2-thumbnail.jpg">
+        <img data-img="3" src="./images/image-product-3-thumbnail.jpg">
+        <img data-img="4" src="./images/image-product-4-thumbnail.jpg">
+      </div>
+    </div>
+
+    <div class="content">
+      <h3>Sneaker Company</h3>
+      <h1>Fall Limited Edition Sneakers</h1>
+      <p>These low-profile sneakers are your perfect casual wear companion.
+        Featuring a durable rubber outer sole,
+        they’ll withstand everything the weather can offer.</p>
+      <div class="price">
+        <h3>$125.00 <span>50%</span></h3>  
+        <p>$250.00</p>
+      </div>
+      <div class="order">
+        <div class="quantity">
+          <img id="minus" src="./images/icon-minus.svg" class="minus-icon">
+          <span>0</span>
+          <img id="plus" src="./images/icon-plus.svg" class="plus-icon">
+        </div>
+        <div class="order-btn">
+          <img src="./images/icon-cart.svg">
+          <span>Add to cart</span>
+        </div>
+        
+      </div>
+      
+      
+    </div>
+  </main>
+
+<!--   Collections
+  Men
+  Women
+  About
+  Contact
+
+  Sneaker Company
+
+  Fall Limited Edition Sneakers
+
+  These low-profile sneakers are your perfect casual wear companion. Featuring a 
+  durable rubber outer sole, they’ll withstand everything the weather can offer.
+
+  $125.00
+  50%
+  $250.00
+
+  0
+  Add to cart
+   -->
+  <script src="./index.js"></script>
+</body>
+</html>

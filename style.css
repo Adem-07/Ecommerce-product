@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
+
+:root {
+  /* Primary Colors */
+  --orange: hsl(26, 100%, 55%);
+  --pale-orange: hsl(25, 100%, 94%);
+
+  /* Neutral Colors */
+  --very-dark-blue: hsl(220, 13%, 13%);
+  --dark-grayish-blue: hsl(219, 9%, 45%);
+  --grayish-blue: hsl(220, 14%, 75%);
+  --light-grayish-blue: hsl(223, 64%, 98%);
+  --white: hsl(0, 0%, 100%);
+  --black-lightbox: hsla(0, 0%, 0%, 0.75); /* black with 75% opacity */
+}
+img{
+  display: block;
+  max-width: 100%;
+}
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Kumbh Sans", sans-serif;
+}
+html{
+  font-size: 16px;
+}
+body{
+  width: 85%;
+  margin: 20px auto;
+}
+
+/*============ HEDER ===========-*/
+header{
+  border-bottom: 2px var(--light-grayish-blue) solid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+nav{
+  /* border: 1px green solid; */
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+nav ul{
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+nav ul li{
+  font-size: 1rem;
+  color: var(--dark-grayish-blue);
+  padding: 0 10px; 
+  cursor: pointer;
+
+}
+nav ul li:hover{
+  color: var(--very-dark-blue);
+}
+.user{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.user .user-image{
+  width: 40px;
+}
+.user .user-image:hover{
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+}
+.user .cart .icon-cart{
+  width: 20px;
+  height: 20px;
+}
+/*============ CART ============*/
+.cart{
+  position: relative;
+}
+.cart-quantity {
+  position: absolute;
+  top: -10px; 
+  right: -12px;
+  background: var(--orange);
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: none;
+}
+.container{
+  position: absolute;
+  width: 300px;
+  min-height: 150px;
+  right: -70px;
+  top: 40px;
+
+  background: var(--white);
+   box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+}
+.show{
+  display: flex;
+}
+.container h3{
+  font-size: 14px;
+  border-bottom: 2px solid var(--light-grayish-blue);
+  padding: 10px;
+}
+.empty-cart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.empty-cart p{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark-grayish-blue);
+}
+
+.filled-cart{
+  display: none;
+  padding: 10px;
+}
+.filled-cart .info{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.info img{
+  width: 40px;
+  border-radius: 5px;
+}
+.item-details p{
+  font-size: 14px;
+  color: var(--dark-grayish-blue);
+  margin-bottom: 5px;
+}
+.item-details .price{
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 5px;
+}
+.unit-price,
+.item-quantity{
+  color: var(--dark-grayish-blue);
+}
+.price .total-price{
+  font-weight: 600;
+  color: var(--very-dark-bluedark);
+}
+.info .delete-icon {
+  width: 15px;
+}
+.filled-cart .checkout{
+  background: var(--orange);
+  border: none;
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--very-dark-blue);
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+/*============ SLIDEBAR MENU ===========-*/
+#sidebar-active{
+  display: none;
+}
+.open-sidebar-button, .close-sidebar-button{
+  display: none;
+}
+
+@media (max-width: 850px) {
+  nav{
+    gap: 10px;
+  }
+  .menu{
+    background: var(--white);
+    position: fixed;
+    top: 0;
+    left: -100%;
+    z-index: 10;
+    width: 250px;
+    height: 100%;
+    box-shadow: -5px 0 5px rgb(0, 0, 0, 0.25);
+    transition: 0.5s ease-out;
+  }
+  .menu ul{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .menu ul li{
+    color: var(--very-dark-blue);
+    font-weight: 600;
+    height: auto;
+    width: 100%;
+    padding:10px 30px; 
+  }
+  .open-sidebar-button{
+    display: block;
+  }
+  .close-sidebar-button{
+    padding: 20px;
+    display: block;
+  }
+  #sidebar-active:checked ~ .menu{
+    left: 0;
+  }
+  #sidebar-active:checked ~ #overlay{
+    background-color: var(--black-lightbox);
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9;
+  }
+}
+
+/*============ MAIN ===========-*/
+main{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 50px;
+}
+.image-grid{
+  width: 45%;
+  padding: 0 50px;
+}
+.full-image{
+  width: 100%;
+  height: 350px;
+  border-radius: 16px;
+}
+.thumbnail{
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.thumbnail img{
+  border-radius: 8px;
+  display: block;
+}
+.thumbnail img.slect{
+  border: 3px var(--orange) solid;
+  filter: brightness(0.7);
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+.content{
+  width: 50%;
+}
+.content h3{
+  text-transform: uppercase;
+  font-size: .7rem;
+  letter-spacing: 1px;
+  color: var(--dark-grayish-blue);
+  margin-bottom: 10px;
+}
+.content h1{
+  max-width: 400px;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+.content p{
+  max-width: 400px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5rem;
+  color: var(--dark-grayish-blue);
+  margin-bottom: 10px;
+}
+.content .price h3{
+  color: var(--very-dark-blue);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.content .price h3 span{
+  background: var(--very-dark-blue);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.content .price p{
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dark-grayish-blue);
+  text-decoration: line-through;
+}
+.order{
+  max-width: 400px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.quantity{
+  width: 35%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--light-grayish-blue);
+  border-radius: 8px;
+}
+.quantity span{
+  font-weight: 700;
+}
+.order-btn{
+  width: 60%;
+
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+}
+.order-btn span{
+  font-weight: 600;
+}
